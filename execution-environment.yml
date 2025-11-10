@@ -1,0 +1,38 @@
+---
+version: 3
+
+dependencies:
+  galaxy: requirements.yml
+  system:
+  - gcc
+  - systemd-devel
+  - python3.11-devel
+  - python311
+  - python3-psycopg2
+  - sudo
+
+images:
+  base_image:
+    name: registry.redhat.io/ansible-automation-platform-26/ee-supported-rhel9:latest
+options:
+    package_manager_path: /usr/bin/microdnf
+
+#additional_build_files:
+  #- src: files/appstream.repo
+  #  dest: configs
+
+additional_build_steps:
+  #prepend_base:
+    #- ADD _build/configs/appstream.repo /etc/yum.repos.d/appstream.repo
+  prepend_galaxy:
+    #- ADD _build/configs/ansible.cfg ~/.ansible.cfg
+    #- ADD _build/configs/appstream.repo /etc/yum.repos.d/appstream.repo
+    - ENV ANSIBLE_GALAXY_SERVER_LIST=automation_hub,galaxy
+    - ENV ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_URL=https://console.redhat.com/api/automation-hub/content/published/
+    - ENV ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_AUTH_URL=https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/token
+    - ENV ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_TOKEN=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI0NzQzYTkzMC03YmJiLTRkZGQtOTgzMS00ODcxNGRlZDc0YjUifQ.eyJpYXQiOjE3NjI2NzA3NDAsImp0aSI6IjNiMGQyNWVhLTRjZTYtNDBkYy04NDAzLWI1ODE2YWRmMzlhYyIsImlzcyI6Imh0dHBzOi8vc3NvLnJlZGhhdC5jb20vYXV0aC9yZWFsbXMvcmVkaGF0LWV4dGVybmFsIiwiYXVkIjoiaHR0cHM6Ly9zc28ucmVkaGF0LmNvbS9hdXRoL3JlYWxtcy9yZWRoYXQtZXh0ZXJuYWwiLCJzdWIiOiI1MjQ4OTAwMiIsInR5cCI6Ik9mZmxpbmUiLCJhenAiOiJjbG91ZC1zZXJ2aWNlcyIsIm5vbmNlIjoiMmJlYmY4ZjQtZmZhYi00YjAyLWI5ODAtMTY3ZjZkN2I3YTViIiwic2lkIjoiZDMwYWMyNzQtOTY0Ni00ODc1LThlNWItMTBlMjZkOWM5Y2VhIiwic2NvcGUiOiJvcGVuaWQgYXBpLmNvbnNvbGUgYmFzaWMgcm9sZXMgd2ViLW9yaWdpbnMgY2xpZW50X3R5cGUucHJlX2tjMjUgYXBpLmFza19yZWRfaGF0IG9mZmxpbmVfYWNjZXNzIn0.r09ZBUh1iUg8Ng4lvK3ieOWQzSMd8OhbzJtiHq4Zo0koT3nyfSOh43ijvUrF7fMj2R5Mwrpwm3SJvS3KKuLbFQ
+    - ENV ANSIBLE_GALAXY_SERVER_GALAXY_URL=https://galaxy.ansible.com/
+      #prepend_builder:
+      #- ENV PKGMGR_OPTS="--nodocs --setopt=install_weak_deps=0 --setopt=rhel-9-for-x86_64-appstream-rpms.enabled=true"
+      #prepend_final:
+      # - ENV PKGMGR_OPTS="--nodocs --setopt=install_weak_deps=0 --setopt=rhel-9-for-x86_64-appstream-rpms.enabled=true"

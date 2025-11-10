@@ -1,0 +1,6 @@
+gcc
+systemd-devel
+python3.11-devel
+python311
+python3-psycopg2
+sudo
